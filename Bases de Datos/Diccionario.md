@@ -280,6 +280,48 @@ El nombre del departamento queda almacenado una sola vez y se consulta relaciona
 | **2FN** | Cumplir 1FN y evitar dependencias parciales de atributos no primos respecto de claves candidatas. | Datos que dependen solo de parte de una clave compuesta. |
 | **3FN** | Cumplir 2FN y evitar dependencias transitivas de atributos no primos respecto de claves candidatas. | Datos no clave que dependen de otros datos no clave. |
 
+## Clasificación completa de sentencias SQL
+
+| Categoría | Significado | Sentencias en MySQL |
+| --- | --- | --- |
+| **DQL** (*Data Query Language*) | Consultar datos. | `SELECT` |
+| **DML** (*Data Manipulation Language*) | Insertar, modificar o borrar filas. | `INSERT`, `UPDATE`, `DELETE` |
+| **DDL** (*Data Definition Language*) | Definir o modificar la estructura de la base de datos. | `CREATE`, `ALTER`, `DROP`, `TRUNCATE TABLE`, `RENAME TABLE` |
+| **DCL** (*Data Control Language*) | Conceder o revocar permisos. | `GRANT`, `REVOKE` |
+| **TCL** (*Transaction Control Language*) | Iniciar, confirmar o revertir transacciones y establecer puntos de guardado. | `START TRANSACTION`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
+
+**Importante:** En MySQL, `TRUNCATE TABLE` se clasifica como DDL aunque vacíe la tabla: provoca un *commit* implícito y no puede deshacerse con `ROLLBACK`, a diferencia de un `DELETE` sin confirmar en una tabla transaccional (por ejemplo, InnoDB).
+
+### DML
+
+**DML** (*Data Manipulation Language*, lenguaje de manipulación de datos) agrupa las sentencias SQL que, al distinguirlo de DQL, se usan para **cambiar los datos** de las tablas sin modificar su estructura.
+
+- `INSERT`: añade filas.
+- `UPDATE`: modifica filas existentes.
+- `DELETE`: elimina filas.
+
+**Ejemplo:** Cambiar el nombre del alumno con identificador 1.
+
+```sql
+UPDATE Alumno
+SET nombre_alumno = 'Ana García'
+WHERE id_alumno = 1;
+```
+
+### DQL
+
+**DQL** (*Data Query Language*, lenguaje de consulta de datos) se usa para **recuperar datos sin modificar los valores almacenados**. Su sentencia principal es `SELECT`.
+
+**Ejemplo:** Consultar el nombre del alumno con identificador 1.
+
+```sql
+SELECT nombre_alumno
+FROM Alumno
+WHERE id_alumno = 1;
+```
+
+**Idea clave:** DML cambia los datos; DQL los consulta. Algunos materiales incluyen `SELECT` dentro de DML en lugar de tratar DQL como una categoría separada.
+
 ## Notas relacionadas
 
 - [[Bases de Datos/Índice|Índice de Bases de Datos]].
